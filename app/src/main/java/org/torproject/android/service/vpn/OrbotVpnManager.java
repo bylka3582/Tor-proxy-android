@@ -141,7 +141,14 @@ public class OrbotVpnManager implements Handler.Callback {
                 builder.setHttpProxy(ProxyInfo.buildDirectProxy("localhost",mTorHttp));
             }**/
 
-            doAppBasedRouting(builder);
+            boolean anyAppSelected = doAppBasedRouting(builder);
+            if (!anyAppSelected) {
+                // PER-APP ONLY: with no app selected, never capture any traffic —
+                // the whole phone is NEVER routed through Tor. The user must pick
+                // apps; only those are tunneled. Nothing here means nothing routed.
+                Log.i(TAG, "No apps selected for Tor routing; tunnel not established (per-app only).");
+                return;
+            }
 
             // https://developer.android.com/reference/android/net/VpnService.Builder#setMetered(boolean)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -213,37 +220,28 @@ public class OrbotVpnManager implements Handler.Callback {
         TProxyService.TProxyStartService(conf.getAbsolutePath(), mInterface.getFd());
     }
 
-    private void doAppBasedRouting(VpnService.Builder builder) throws NameNotFoundException {
+    /**
+     * PER-APP ONLY: builds an allow-list from the user's selected apps. This app
+     * can NEVER route the whole device — there is deliberately no "route everything"
+     * fallback. Returns true if at least one app was added to the tunnel; when it
+     * returns false the caller must not establish the tunnel (nothing is routed).
+     */
+    private boolean doAppBasedRouting(VpnService.Builder builder) throws NameNotFoundException {
         var apps = TorifiedApp.Companion.getApps(mService);
         var individualAppsWereSelected = false;
-        var isLockdownMode = isVpnLockdown(mService);
 
         for (TorifiedApp app : apps) {
             if (app.isTorified() && (!app.getPackageName().equals(mService.getPackageName()))) {
                 if (Prefs.isAppTorified(app.getPackageName())) {
+                    // Only the user's chosen apps enter the tunnel. Orbot/Tor itself
+                    // is never added, so Tor's own traffic bypasses the VPN (no loop).
                     builder.addAllowedApplication(app.getPackageName());
+                    individualAppsWereSelected = true;
                 }
-                individualAppsWereSelected = true;
             }
         }
-        Log.i(TAG, "App based routing is enabled?=" + individualAppsWereSelected + ", isLockdownMode=" + isLockdownMode);
-
-        if (isLockdownMode) {
-             /* TODO https://github.com/guardianproject/orbot/issues/774
-                Need to allow briar, onionshare, etc to enter orbot's vpn gateway, but not enter the tor
-                network, that way these apps can use their own tor connection
-                 // TODO  "add" these packages here...
-                 */
-        }
-
-        if (!individualAppsWereSelected && !isLockdownMode) {
-            // disallow orbot itself...
-            builder.addDisallowedApplication(mService.getPackageName());
-
-            // disallow tor apps to avoid tor over tor, Orbot doesnt need to concern itself with them
-            for (String packageName : BYPASS_VPN_PACKAGES)
-                builder.addDisallowedApplication(packageName);
-        }
+        Log.i(TAG, "Per-app routing: appsSelected=" + individualAppsWereSelected + " (whole-device routing is disabled)");
+        return individualAppsWereSelected;
     }
 
     /**

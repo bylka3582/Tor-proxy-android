@@ -21,6 +21,12 @@
 
     </fragment>
     <fragment
+        android:id="@+id/instructionsFragment"
+        android:name="org.torproject.android.ui.more.InstructionsFragment"
+        android:label="fragment_instructions"
+        tools:layout="@layout/fragment_instructions" />
+
+    <fragment
         android:id="@+id/moreFragment"
         android:name="org.torproject.android.ui.more.MoreFragment"
         android:label="fragment_more"

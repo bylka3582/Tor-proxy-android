@@ -1,12 +1,12 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/connectFragment"
-        android:icon="@drawable/ic_onion"
+        android:icon="@drawable/tp_icon"
         android:title="@string/connect"/>
     <item
-        android:id="@+id/kindnessFragment"
-        android:icon="@drawable/ic_kindness_selector"
-        android:title="@string/menu_kindness"/>
+        android:id="@+id/instructionsFragment"
+        android:icon="@drawable/ic_faq"
+        android:title="@string/menu_instructions"/>
     <item
         android:id="@+id/moreFragment"
         android:icon="@drawable/ic_more"

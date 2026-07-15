@@ -24,6 +24,8 @@ import org.torproject.android.ui.v3onionservice.clientauth.ClientAuthActivity
 import org.torproject.android.util.StringUtils
 import org.torproject.jni.TorService
 
+private const val APP_VERSION_LABEL = "Tor-proxy"
+
 class MoreFragment : Fragment() {
     private var httpPort = -1
     private var socksPort = -1
@@ -43,7 +45,7 @@ class MoreFragment : Fragment() {
         val labelHttp = getString(R.string.http_port)
         val labelSocks = getString(R.string.socks_port)
         val notSet = "——"
-        val labels = listOf(labelHttp, labelSocks, "Orbot", "Tor")
+        val labels = listOf(labelHttp, labelSocks, APP_VERSION_LABEL, "Tor")
         val labelWidth = labels.maxOf { it.length } + 6
         val isLeftToRight = StringUtils.isLeftToRight()
         fun row(label: String, value: String): String {
@@ -70,7 +72,7 @@ class MoreFragment : Fragment() {
         val info = pm.getPackageInfo(requireActivity().packageName, 0)
         val normalizedVersion = info.versionName?.substringBefore("tor")?.dropLast(1)
 
-        rows += row("Orbot", "$normalizedVersion")
+        rows += row(APP_VERSION_LABEL, "$normalizedVersion")
         rows += row("Tor", getTorVersion())
 
         tvPortAndVersionInfo.text = rows.joinToString("\n")
@@ -112,12 +114,6 @@ class MoreFragment : Fragment() {
                 )
             },
             OrbotMenuAction(R.string.menu_log, R.drawable.ic_log) { showLog() },
-            OrbotMenuAction(R.string.v3_hosted_services, R.drawable.ic_menu_onion) {
-                startActivity(Intent(requireActivity(), OnionServiceActivity::class.java))
-            },
-            OrbotMenuAction(R.string.v3_client_auth_activity_title, R.drawable.ic_shield) {
-                startActivity(Intent(requireActivity(), ClientAuthActivity::class.java))
-            },
             OrbotMenuAction(R.string.menu_about, R.drawable.ic_about) {
                 AboutDialogFragment().show(
                     requireActivity().supportFragmentManager,

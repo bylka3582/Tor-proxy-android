@@ -79,12 +79,31 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/progressBar" />
 
+        <!-- Plain-language guidance for the current state; tvSubtitle above stays
+             reserved for the technical bootstrap status coming from the Tor log. -->
+        <TextView
+            android:id="@+id/tvHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_horizontal"
+            android:maxLines="4"
+            android:paddingStart="@dimen/activity_horizontal_large_margin"
+            android:paddingEnd="@dimen/activity_horizontal_large_margin"
+            android:textAlignment="center"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="@color/panel_card_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSubtitle"
+            tools:text="@string/hint_off" />
+
         <ListView
             android:id="@+id/lvConnected"
             android:layout_width="match_parent"
             android:layout_height="180dp"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="0dp"
+            android:layout_marginTop="8dp"
             android:layout_marginEnd="24dp"
             android:dividerHeight="1dp"
             android:drawSelectorOnTop="true"
@@ -92,7 +111,7 @@
 
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvSubtitle"
+            app:layout_constraintTop_toBottomOf="@+id/tvHint"
             tools:visibility="visible" />
 
         <com.google.android.material.switchmaterial.SwitchMaterial

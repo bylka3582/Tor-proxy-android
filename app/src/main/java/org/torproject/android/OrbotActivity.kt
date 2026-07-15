@@ -114,7 +114,7 @@ class OrbotActivity : BaseActivity() {
         val bottomNavigationContainer = findViewById<View>(R.id.bottomNavContainer)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            if (destination.id == R.id.connectFragment || destination.id == R.id.moreFragment || destination.id == R.id.kindnessFragment) {
+            if (destination.id == R.id.connectFragment || destination.id == R.id.moreFragment || destination.id == R.id.instructionsFragment || destination.id == R.id.kindnessFragment) {
                 bottomNavigationContainer.visibility = View.VISIBLE
             } else {
                 bottomNavigationContainer.visibility = View.GONE
@@ -143,6 +143,10 @@ class OrbotActivity : BaseActivity() {
 
                 R.id.kindnessFragment -> navController.navigate(
                     R.id.kindnessFragment, null, navOptions
+                )
+
+                R.id.instructionsFragment -> navController.navigate(
+                    R.id.instructionsFragment, null, navOptions
                 )
 
                 R.id.moreFragment -> navController.navigate(R.id.moreFragment, null, navOptions)
@@ -176,7 +180,7 @@ class OrbotActivity : BaseActivity() {
                     R.id.connectFragment -> {
                         finish()
                     }
-                    R.id.kindnessFragment, R.id.moreFragment -> {
+                    R.id.kindnessFragment, R.id.instructionsFragment, R.id.moreFragment -> {
                         bottomNavigationView.selectedItemId = R.id.connectFragment
                     }
                     else -> {

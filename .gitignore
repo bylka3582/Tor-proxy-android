@@ -10,6 +10,10 @@
 local.properties
 keystore.properties
 
+# Signing keys — NEVER commit
+*.keystore
+*.jks
+
 # Windows thumbnail db
 Thumbs.db
 

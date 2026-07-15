@@ -204,7 +204,9 @@ object Prefs {
         set(value) = cr?.putPref(PREF_CONNECTION_PATHWAY, value.id) ?: Unit
 
     var smartConnect: Boolean
-        get() = cr?.getPrefBoolean(PREF_USE_SMART_CONNECT) ?: false
+        // Default ON so a fresh install "just works": Smart auto-picks a working
+        // connection method (like the Windows app), no manual bridge setup needed.
+        get() = cr?.getPrefBoolean(PREF_USE_SMART_CONNECT, true) ?: true
         set(value) = cr?.putPref(PREF_USE_SMART_CONNECT, value) ?: Unit
 
 

@@ -1,18 +1,20 @@
 <resources>
+        <!-- Retuned to the Tor-proxy (Windows app) look: neutral dark + green accent. -->
         <color name="panel_background_main">#efefef</color>
-        <color name="bright_green">#ccff2a</color>
-        <color name="dark_purple">#3f2b4f</color>
-        <color name="progress_bar_purple">#CB50FF</color>
-        <color name="orbot_btn_enabled_purple">#7424CF</color>
-        <color name="orbot_btn_disable_grey">#332B3B</color>
-        <color name="menu_header">#A06DDF</color>
-        <color name="new_background">#1C1425</color>
-        <color name="text_purple">#A06DDF</color>
-        <color name="panel_widget_background">#272030</color>
-        <color name="panel_card_image">#CAADED</color>
+        <color name="bright_green">#37BE5A</color>
+        <color name="dark_purple">#232327</color>
+        <color name="progress_bar_purple">#2FA84F</color>
+        <color name="orbot_btn_enabled_purple">#2FA84F</color>
+        <color name="orbot_btn_disable_grey">#33333A</color>
+        <color name="menu_header">#37BE5A</color>
+        <color name="new_background">#1B1B1D</color>
+        <color name="text_purple">#37BE5A</color>
+        <color name="panel_widget_background">#232327</color>
+        <color name="panel_card_image">#9AD8AC</color>
 
-        <color name="bg_gradient_start">#33bc79f0</color>
-        <color name="bg_gradient_center">@color/bg_gradient_start</color>
-        <color name="bg_gradient_end">#33c3fe37</color>
+        <!-- Flat dark background, exactly like the desktop app (#1B1B1D). -->
+        <color name="bg_gradient_start">#1B1B1D</color>
+        <color name="bg_gradient_center">#1B1B1D</color>
+        <color name="bg_gradient_end">#1B1B1D</color>
 
 </resources>

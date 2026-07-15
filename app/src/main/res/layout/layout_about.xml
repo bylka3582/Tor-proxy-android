@@ -17,7 +17,24 @@
         <TextView
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
+            android:text="@string/about_project_title"
+            android:textColor="@color/bright_green"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/about_project_desc"
+            android:textColor="@android:color/white" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
             android:autoLink="web"
+            android:paddingTop="12dp"
             android:text="@string/wizard_details_msg"
             android:textColor="@android:color/white"
             android:textColorLink="@android:color/white" />
@@ -41,9 +58,17 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:paddingTop="15dp"
-            android:text="@string/project_home"
+            android:text="@string/about_based_on_title"
             android:textColor="@color/panel_card_image"
             android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="2dp"
+            android:paddingBottom="6dp"
+            android:text="@string/about_based_on"
+            android:textColor="@android:color/white" />
 
         <TextView
             android:layout_width="fill_parent"
@@ -110,7 +135,22 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:paddingTop="15dp"
-            android:text="@string/license"
+            android:text="@string/about_license_own_title"
+            android:textColor="@color/panel_card_image"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/about_license_mit"
+            android:textColor="@android:color/white" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="15dp"
+            android:text="@string/about_license_third_title"
             android:textColor="@color/panel_card_image"
             android:textStyle="bold" />
 
@@ -119,6 +159,7 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:autoLink="web"
+            android:paddingBottom="12dp"
             android:textColor="@android:color/white"
             android:textColorLink="@android:color/white" />
     </LinearLayout>

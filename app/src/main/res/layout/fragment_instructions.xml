@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.more.InstructionsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="110dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-black"
+            android:text="@string/instructions_title"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
+            android:textColor="@android:color/white" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/instructions_intro"
+            android:textAlignment="center"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            android:textColor="@color/panel_card_image" />
+
+        <androidx.cardview.widget.CardView
+            style="@style/InstructionCard">
+
+            <LinearLayout style="@style/InstructionCardContent">
+
+                <TextView
+                    style="@style/InstructionStepTitle"
+                    android:text="@string/instr_step1_title" />
+
+                <TextView
+                    style="@style/InstructionStepBody"
+                    android:text="@string/instr_step1_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            style="@style/InstructionCard">
+
+            <LinearLayout style="@style/InstructionCardContent">
+
+                <TextView
+                    style="@style/InstructionStepTitle"
+                    android:text="@string/instr_step2_title" />
+
+                <TextView
+                    style="@style/InstructionStepBody"
+                    android:text="@string/instr_step2_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            style="@style/InstructionCard">
+
+            <LinearLayout style="@style/InstructionCardContent">
+
+                <TextView
+                    style="@style/InstructionStepTitle"
+                    android:text="@string/instr_step3_title" />
+
+                <TextView
+                    style="@style/InstructionStepBody"
+                    android:text="@string/instr_step3_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            style="@style/InstructionCard">
+
+            <LinearLayout style="@style/InstructionCardContent">
+
+                <TextView
+                    style="@style/InstructionStepTitle"
+                    android:text="@string/instr_step4_title" />
+
+                <TextView
+                    style="@style/InstructionStepBody"
+                    android:text="@string/instr_step4_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            style="@style/InstructionCard">
+
+            <LinearLayout style="@style/InstructionCardContent">
+
+                <TextView
+                    style="@style/InstructionStepTitle"
+                    android:text="@string/instr_step5_title" />
+
+                <TextView
+                    style="@style/InstructionStepBody"
+                    android:text="@string/instr_step5_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            style="@style/InstructionCard">
+
+            <LinearLayout style="@style/InstructionCardContent">
+
+                <TextView
+                    style="@style/InstructionStepTitle"
+                    android:text="@string/instr_step6_title" />
+
+                <TextView
+                    style="@style/InstructionStepBody"
+                    android:text="@string/instr_step6_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            style="@style/InstructionCard">
+
+            <LinearLayout style="@style/InstructionCardContent">
+
+                <TextView
+                    style="@style/InstructionStepTitle"
+                    android:text="@string/instr_step7_title" />
+
+                <TextView
+                    style="@style/InstructionStepBody"
+                    android:text="@string/instr_step7_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            style="@style/InstructionCard">
+
+            <LinearLayout style="@style/InstructionCardContent">
+
+                <TextView
+                    style="@style/InstructionStepTitle"
+                    android:text="@string/instr_step8_title" />
+
+                <TextView
+                    style="@style/InstructionStepBody"
+                    android:text="@string/instr_step8_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</ScrollView>

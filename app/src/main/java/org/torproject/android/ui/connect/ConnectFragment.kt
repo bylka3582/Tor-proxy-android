@@ -258,6 +258,7 @@ class ConnectFragment : Fragment(),
         binding.progressBar.visibility = View.INVISIBLE
         binding.tvTitle.text = getString(R.string.no_internet_title)
         binding.tvSubtitle.text = getString(R.string.no_internet_subtitle)
+        binding.tvHint.visibility = View.GONE
 
         binding.lvConnected.visibility = View.VISIBLE
     }
@@ -271,6 +272,10 @@ class ConnectFragment : Fragment(),
         binding.tvSubtitle.visibility = View.VISIBLE
         binding.progressBar.visibility = View.INVISIBLE
         binding.tvTitle.text = context.getString(R.string.connected_title)
+        // Guide the user to the per-app step: nothing routes until apps are chosen.
+        binding.tvSubtitle.text = context.getString(R.string.select_apps_hint)
+        binding.tvHint.visibility = View.VISIBLE
+        binding.tvHint.text = context.getString(R.string.hint_connected)
         binding.lvConnected.visibility = View.VISIBLE
 
         refreshMenuList(context)
@@ -289,12 +294,16 @@ class ConnectFragment : Fragment(),
         binding.lvConnected.visibility = View.VISIBLE
         binding.tvTitle.text = getString(R.string.secure_your_connection_title)
         binding.tvSubtitle.text = getString(R.string.secure_your_connection_subtitle)
+        binding.tvHint.visibility = View.VISIBLE
+        binding.tvHint.text = getString(R.string.hint_off)
         binding.ivStatus.setOnClickListener(null)
     }
 
     fun doLayoutStarting(context: Context) {
         binding.tvSubtitle.visibility = View.VISIBLE
         binding.tvSubtitle.text = ""
+        binding.tvHint.visibility = View.VISIBLE
+        binding.tvHint.text = context.getString(R.string.hint_connecting)
 
         with(binding.progressBar) {
             progress = 0
