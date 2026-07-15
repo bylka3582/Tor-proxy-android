@@ -47,6 +47,9 @@
     <!-- About screen: the bylka project itself -->
     <string name="about_project_title" translatable="false">Tor-proxy by bylka</string>
     <string name="about_project_desc">Tor-proxy is a simple way to reach blocked sites and services through the Tor network. It is built to just work: turn it on, wait, pick your apps. No manual proxy, bridge or port setup.\n\nThe main difference from other Tor apps: only the apps you tick go through Tor. The rest of your phone keeps using the normal fast connection — Tor-proxy never routes the whole device.\n\nThe connection method is picked automatically (Smart mode): the app tries bridges and circumvention transports until one works on your network. Where direct Tor and obfs4 are blocked, Snowflake usually gets through.\n\nA Windows version exists as well — the same idea, delivered as a local SOCKS5 proxy.\n\nBuild, interface and branding by bylka.</string>
+    <string name="torproxy_url" translatable="false">https://github.com/bylka3582/Tor-proxy</string>
+    <string name="torproxy_android_url" translatable="false">https://github.com/bylka3582/Tor-proxy-android</string>
+    <string name="about_android_source">Source code of this Android app (a fork of Orbot):</string>
     <string name="about_based_on_title">Based on:</string>
     <string name="about_based_on">Orbot © 2009–2026 Nathan Freitas, The Guardian Project — 3-clause BSD license.\n\nTor-proxy is an independent, modified build based on Orbot. It is not the official Orbot app, and it is not endorsed by or affiliated with The Guardian Project or the Tor Project.</string>
     <string name="about_license_own_title">Tor-proxy license:</string>

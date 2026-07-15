@@ -58,6 +58,37 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:paddingTop="15dp"
+            android:text="@string/project_home"
+            android:textColor="@color/panel_card_image"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:autoLink="web"
+            android:text="@string/torproxy_url"
+            android:textColor="@android:color/white"
+            android:textColorLink="@android:color/white" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="@string/about_android_source"
+            android:textColor="@android:color/white" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:autoLink="web"
+            android:text="@string/torproxy_android_url"
+            android:textColor="@android:color/white"
+            android:textColorLink="@android:color/white" />
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="15dp"
             android:text="@string/about_based_on_title"
             android:textColor="@color/panel_card_image"
             android:textStyle="bold" />

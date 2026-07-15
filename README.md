@@ -1,97 +1,97 @@
 <div align="center">
 
-# [Orbot](https://orbot.app)
+# Tor-proxy — Android
 
-### *Android Onion Routing Robot*
+### *by bylka*
 
-[![Weblate Status](https://hosted.weblate.org/widget/guardianproject/orbot/svg-badge.svg)](https://hosted.weblate.org/engage/guardianproject/)
-[![Play Downloads](https://img.shields.io/github/downloads/guardianproject/orbot/total)](https://play.google.com/store/apps/details?id=org.torproject.android)
-[![Bitrise Status](https://img.shields.io/bitrise/0e76c31b8e7e1801?token=S2weJXueO3AvrDUrrd85SA&logo=bitrise&color=blue)](https://app.bitrise.io/app/0e76c31b8e7e1801) ([CI docs](./docs/info/CI.md))
-
-Orbot is a free VPN and proxy app that empowers other apps to use the internet more securely. Orbot uses Tor to encrypt your Internet traffic and then hides it by bouncing through a series of computers around the world. Tor is free software and an open network that helps you defend against a form of network surveillance that threatens personal freedom and privacy, confidential business activities and relationships, and state security known as traffic analysis.
-
-<img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/A-orbot_connected.png width="19%%"> <img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/B-choose-how.png width="20%">
-<img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/C-Choose_Apps.png width="19%">
-<img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/D-kindness_mode_screen.png width="19%">
-<img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/E-more_screen.png width="19%">
+Open blocked sites and apps through the **Tor** network. Turn it on, wait, tick
+the apps that need it. Nothing else to configure.
 
 </div>
 
-Orbot is a crucial component of the Guardian Project, an initiative  that leads an effort
-to develop a secure and anonymous smartphone. This platform is designed for use by human rights
-activists, journalists and others around the world. Learn more: <https://guardianproject.info/>
+> **This is not the official Orbot.** Tor-proxy is an independent, modified build
+> of [Orbot](https://orbot.app) (© 2009–2026 Nathan Freitas, The Guardian
+> Project). It is not endorsed by or affiliated with The Guardian Project or the
+> Tor Project. If you want upstream Orbot, get it from
+> [orbot.app](https://orbot.app) or
+> [guardianproject/orbot-android](https://github.com/guardianproject/orbot-android).
 
+## What is different from Orbot
 
-Tor protects your privacy on the internet by hiding the connection
-between your Internet address and the services you use. We believe that Tor
-is reasonably secure, but please ensure you read the usage instructions and
-learn to configure it properly. Learn more: <https://torproject.org/>
+Orbot already does the hard part — Tor, Snowflake, per-app VPN routing. This fork
+narrows it to one job and removes the decisions:
 
-<div align="center">
-  <table>
-    <tr>
-      <td><a href="https://github.com/guardianproject/orbot/releases/latest">Download the Latest Orbot Release</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://support.torproject.org/faq/">Tor FAQ (Frequently Asked Questions)</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://hosted.weblate.org/engage/guardianproject/">Please Contribute Your Translations</a></td>
-    </tr>
-  </table>
-</div>
+| | Orbot | Tor-proxy |
+|---|---|---|
+| Scope of routing | selected apps, or the **whole device** if none are chosen | **only** the apps you tick — never the whole device |
+| First connection | pick a transport yourself | Smart mode by default: it finds a working bridge on its own |
+| Guide | — | a step-by-step Instructions tab (Russian) |
+| Extras | Kindness mode, onion services, client auth | removed — out of scope here |
 
-### Build Instructions
+The per-app change is the important one. In `OrbotVpnManager.doAppBasedRouting`,
+upstream falls back to routing everything when no app is selected; here that
+fallback is gone and `setupTun2Socks` returns before `establish()`, so with
+nothing ticked the tunnel is never raised and no traffic is captured at all.
 
-Orbot is built with [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel). Before you can build Orbot, you'll need to clone the submodule
-for this dependency. Once cloned, Android Studio + Gradle will take care of building the C code.
+There is also a **Windows client** with the same purpose, built as a local SOCKS5
+proxy instead of a VPN: [bylka3582/Tor-proxy](https://github.com/bylka3582/Tor-proxy).
 
-```bash
-git clone --recursive https://github.com/guardianproject/orbot-android
-```
+## Download
 
-Or, if you already cloned the repo:
+APKs ship from the main repository's releases:
 
-```bash
-cd orbot-android
-git pull
-git submodule update --init --recursive
-```
+- [**Tor-proxy-by-bylka-arm64.apk**](https://github.com/bylka3582/Tor-proxy/releases/latest/download/Tor-proxy-by-bylka-arm64.apk) — for almost every modern phone
+- [**Tor-proxy-by-bylka-universal.apk**](https://github.com/bylka3582/Tor-proxy/releases/latest/download/Tor-proxy-by-bylka-universal.apk) — if the first one refuses to install
 
-If you pull and see that there are changes to `app/src/main/jni/hev-socks5-tunnel` that means that `hev-socks5-tunnel` was updated. You need to re-run `git submodule update --init --recursive` to fetch the latest changes and then rebuild Orbot.
+Android 7.0 or newer. All releases: <https://github.com/bylka3582/Tor-proxy/releases>
 
-### Viewing Logs 
+## Reading the changes
 
-Recently `tor` was added to be its own Linux process on Android instead of having it run within the primary app process. That measn that you will no longer see logs from `tor`, `OrbotService`, `OrbotVPNManager` etc within Android Studio. In order to see these logs you can use:
+The `tor-proxy` branch is a single commit on top of the upstream tag
+`17.9.0-BETA-3-tor-0.4.8.22`, so the entire diff against Orbot is readable in one
+view. `master` is left as untouched upstream code.
 
+## Building
 
-`adb logcat  --pid=$(adb shell pidof -s "org.torproject.android.debug") -v color` to see the app logs in your terminal
-
-`adb logcat  --pid=$(adb shell pidof -s "org.torproject.android.debug:tor") -v color` and to see the `tor` process logs.
-
-**There is a helper script to get both of these logs printed side-by-side with `tmux`. From the root directory run:
+Requires JDK 21, Android SDK 36, NDK 28.2, and `git` on PATH (the build calls
+`git describe`). The signing config is read from `keystore.properties` in the
+repo root — not committed, see [.gitignore](.gitignore).
 
 ```bash
-./scripts/view_logs_tmux.sh
+git clone --recursive https://github.com/bylka3582/Tor-proxy-android
+cd Tor-proxy-android
+./gradlew assembleFullpermRelease
 ```
 
-You may need to initially do some configuration to obtain `tmux` and add `adb` to your `PATH`:
+Two things worth knowing if you build this yourself:
+
+- **On Windows**, clone with symlinks enabled (`git clone -c core.symlinks=true --recursive`).
+  Without it the headers inside the `hev-socks5-tunnel` submodule arrive as small
+  text stubs instead of links, and the native build fails with errors like
+  `unknown type name HevObjectAtomic`.
+- The build does **not** refresh `builtin-bridges.json` from
+  `bridges.torproject.org`: that host is blocked on the very networks this app is
+  meant for, so the build must never depend on reaching it. The committed bridge
+  list is the one known to work.
+
+Native code comes from [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
+as a submodule, exactly as upstream.
+
+## Viewing logs
+
+`tor` runs as its own Linux process, so its logs do not appear in Android Studio:
 
 ```bash
-# on Mac OS 
-brew install tmux 
-
-
-# on debian + friends:
-sudo apt intstall tmux 
-
-# then make sure adb is in your path in your .bashrc or similar file:
-export ANDROID_HOME=~/Android/Sdk
-export PATH=$PATH:$ANDROID_HOME/platform-tools
-
-
-# on mac you do the above or instead get an adb instance from brew...
-brew install android-platform-tools
+adb logcat --pid=$(adb shell pidof -s "com.bylka.torproxy") -v color      # app
+adb logcat --pid=$(adb shell pidof -s "com.bylka.torproxy:tor") -v color  # tor
 ```
+
+## License
+
+The Tor-proxy changes, interface and branding are **MIT**, © 2026 bylka.
+
+The underlying Orbot code stays under its own **3-clause BSD** license — see
+[LICENSE](LICENSE), which also carries the notices for Tor and the other bundled
+components. Those notices are reproduced inside the app under **More → About**.
 
 **Copyright &#169; 2009-2026, Nathan Freitas, The Guardian Project**
